@@ -1,0 +1,12 @@
+12/10/26    2:00 AM
+
+=============================================================================================================================
+
+Github repository for the project was created to sync across devices and allow for remote work.
+The design of the project was planned to model a low-budget industry standard drum machine prototype consisting of 8 voices,
+digital sample sound sources, 16-32 steps in "16th-note" increments, a tempo nob, basic sound shaping parameters, and voice
+selection for pattern edits.
+
+
+
+
