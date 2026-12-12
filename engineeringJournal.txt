@@ -1,4 +1,6 @@
-12/10/26    2:00 AM
+=============================================================================================================================
+
+12/10/26    2:00 AM - 2:30 AM
 
 =============================================================================================================================
 
@@ -10,3 +12,23 @@ selection for pattern edits.
 
 
 
+=============================================================================================================================
+
+12/11/26    1:00 PM - 11:15 PM
+
+=============================================================================================================================
+
+- Soldered 11 Cherry MX Browns to breakout boards
+- Found final layout of 8 sample buttons + 3 utility buttons on joined breadboards
+- Wired 8 sample buttons + 8 LEDs to 16 different GPIO pins on the Pico 2
+- Implemented code that turned a button's corresponding LED on/off when its button is pressed. Odd presses turn the LED on
+  even presses turn the LED off. This is a working implementation of pattern edit once a sound is selected.
+
+Next steps are to implement sample select to act as a modifier key. When sample select is held and a sample button is
+pressed, then I should be able to edit this sampel's pattern. If no sample is selected (of if sample select is pressed with
+no pad selected, then no LEDs should turn on once a sample button is pressed.
+
+
+
+
+=============================================================================================================================

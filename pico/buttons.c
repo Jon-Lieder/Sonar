@@ -1,6 +1,6 @@
 #include "pico/stdlib.h"
 
-#define NUM_PADS 1
+#define NUM_PADS 8
 #define DEBOUNCE_MS 10
 
 
