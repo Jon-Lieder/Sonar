@@ -242,3 +242,14 @@ poetry.toml
 pyrightconfig.json
 
 # End of https://www.toptal.com/developers/gitignore/api/c,python,linux
+
+# Pico build output
+pico/build
+*.uf2
+*.elf
+*.bin
+*.dis
+*.map
+
+# Pi program
+pi/sonar
