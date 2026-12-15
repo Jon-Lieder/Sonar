@@ -4,17 +4,17 @@
 #include <stdlib.h>
 #include <string.h>
 
-static uint16_t read_u16(const uint8_t *p){ return (uint16_t)(p[o] + p[1] * 256; }
+static uint16_t read_u16(const uint8_t *p){ return (uint16_t)(p[0] + p[1] * 256); }
 static uint32_t read_u32(const uint8_t *p){
 	return (uint32_t)p[0]
 	     + (uint32_t)p[1] * 256
 	     + (uint32_t)p[2] * 65536
-	     + (uint32_t)p[3] * 16777216
+	     + (uint32_t)p[3] * 16777216;
 }
 
 int wav_load(const char *path, Sample *out)
 {
-	memset(out, 0 sizeof *out);
+	memset(out, 0, sizeof(*out) );
 
 	FILE *f = fopen(path, "rb");
 	if (f == NULL){ perror(path); return -1; }
@@ -27,14 +27,14 @@ int wav_load(const char *path, Sample *out)
 
 	uint8_t *buf = malloc((size_t)size);
 	if (buf == NULL ){ fclose(f); return -1; }
-	if (fread(buf, 1, (size_t)size, f) != (size_t)size{
+	if (fread(buf, 1, (size_t)size, f) != (size_t)size){
 		fprintf(stderr, "%s: read error\n", path); free(buf); fclose(f); return -1;
 	}
 	fclose(f);
 
 	/* Check the RIFF/WAVE header */
-	if (memcmp(buf, "RIFF", 4) !=  memcmp(buf + 8, "WAVE", 4) != 0){
-		fprintf(stderr, %s: not a WAV file\n, path); free(buf); return -1;
+	if (memcmp(buf, "RIFF", 4) != 0 || memcmp(buf + 8, "WAVE", 4) != 0){
+		fprintf(stderr, "%s: not a WAV file\n", path); free(buf); return -1;
 	}
 
 	/* Walk the chunks, looking for "fmt " and "data" */
@@ -45,7 +45,7 @@ int wav_load(const char *path, Sample *out)
 
 	long pos = 12;
 	while (pos + 8 <= size){
-		const uint8_t *chunk = buff + pos;
+		const uint8_t *chunk = buf + pos;
 		uint32_t chunk_size = read_u32(chunk + 4);
 		const uint8_t *body = chunk + 8;
 		if (pos + 8 + (long)chunk_size > size){ chunk_size = (uint32_t)(size - pos - 8);}

@@ -21,7 +21,7 @@ static snd_pcm_t *open_audio(const char *device){
 	}
 
 	/* SOFT RESAMPLE: allows ALSA to convert samples if the sound card can't handle the sample rate directly */
-	err = snd_pcdm_set_params(pcm, SND_PCM_FORMAT_S16_LE, SND_PCM_ACCESS_RW_INTERLEAVED,
+	err = snd_pcm_set_params(pcm, SND_PCM_FORMAT_S16_LE, SND_PCM_ACCESS_RW_INTERLEAVED,
 				  CHANNELS, SAMPLE_RATE, 1, LATENCY_US);
 	if (err < 0){
 		fprintf(stderr, "Can't configure audio device: %s\n", snd_strerror(err));
@@ -35,14 +35,14 @@ static snd_pcm_t *open_audio(const char *device){
 static int play_buffer(snd_pcm_t *pcm, const int16_t *samples, unsigned long frames){
 	unsigned long done = 0;
 	while (done < frames){
-		uninsigned long n = frames - done;
+		unsigned long n = frames - done;
 		if (n > CHUNK_FRAMES){ n = CHUNK_FRAMES; }
 
 		snd_pcm_sframes_t written = snd_pcm_writei(pcm, samples + done, n);
 		if (written < 0){
 			written = snd_pcm_recover(pcm, (int)written, 0);
 			if (written < 0){
-				fprintf(stderr, "Audio write failed: %s\n", snd_strerror(int)written));
+				fprintf(stderr, "Audio write failed: %s\n", snd_strerror((int)written));
 				return -1;
 			}
 			continue;
@@ -64,7 +64,7 @@ static int16_t *make_beep(unsigned long frames){
 
 int main(int argc, char **argv){
 	if (argc < 2){
-		fprintf(stderr, "Usage: %s <file.wav | -- beep> [device]\n", arg[0]);
+		fprintf(stderr, "Usage: %s <file.wav | -- beep> [device]\n", argv[0]);
 		return 1;
 	}
 	const char *device = (argc >= 3) ? argv[2] : "default";
@@ -80,7 +80,7 @@ int main(int argc, char **argv){
 		printf("Playing 1s test tone on %s\n", device);
 	}
 	else{
-		if (wav_load(argv[1], &wav_ != 0){ return 1;}
+		if (wav_load(argv[1], &wav) != 0){ return 1;}
 		samples  = wav.samples;
 		frames = wav.num_frames;
 		printf("Loaded %s: %lu samples, %u Hz (%.2f s)\n",
@@ -93,7 +93,7 @@ int main(int argc, char **argv){
 
 	snd_pcm_t *pcm = open_audio(device);
 	if (!pcm){ return 1; }
-	play_buffer(pcm, sampels, frames);
+	play_buffer(pcm, samples, frames);
 	snd_pcm_drain(pcm); // wait until it finishes playing
 	snd_pcm_close(pcm);
 
