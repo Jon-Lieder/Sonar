@@ -2,15 +2,16 @@
 #define TUSB_CONFIG_H
 
 #ifndef BOARD_TUD_RHPORT
-#define BOARD_TUH_RHPORT 0		// PICO 2 only has one USB port
+#define BOARD_TUD_RHPORT 0		                // PICO 2 only has one USB port
 #endif
 
 #ifndef CFG_TUSB_OS
-#define CFG_TUSB_OS OPT_OS_NONE		// no RTOS (the SDK may set its own)
+#define CFG_TUSB_OS OPT_OS_NONE		            // no RTOS (the SDK may set its own)
 #endif
 
-#define CFG_TUD_ENABLED 1		// Act as a USB device
-#define CFG_TUD_ENDPOINTS_SIZE 64
+#define CFG_TUD_ENABLED 1		                // Act as a USB device
+#define CFG_TUSB_RHPORT0_MODE OPT_MODE_DEVICE   // usb port 0 runs in device mode
+#define CFG_TUD_ENDPOINT0_SIZE 64
 
 /* Which USB classes to include */
 #define CFG_TUD_CDC 0

@@ -25,10 +25,38 @@ selection for pattern edits.
   even presses turn the LED off. This is a working implementation of pattern edit once a sound is selected.
 
 Next steps are to implement sample select to act as a modifier key. When sample select is held and a sample button is
-pressed, then I should be able to edit this sampel's pattern. If no sample is selected (of if sample select is pressed with
+pressed, then I should be able to edit this sample's pattern. If no sample is selected (of if sample select is pressed with
 no pad selected, then no LEDs should turn on once a sample button is pressed.
 
 
 
 
 =============================================================================================================================
+
+12/12/26    4:00 PM - 8:00 PM and 11:30 PM - 2:00 AM
+
+=============================================================================================================================
+
+Traveling due to work and would not be able to update repository. Focused on pseudocoding MIDI communications, structs 
+handled by the Pi 3, and planning out sample logic for efficient implementation on a future day. Roughly 75% of the logic
+and work flow was figured out. 
+
+In the success of the resulting pseudocode, previously decided next steps were changed. Instead:
+1. Launch sounds on Pi with command line
+2. Real time finger drumming on the pads (connection between Pi and Pico)
+3. Sequencer
+4. Knobs 
+
+
+
+=============================================================================================================================
+
+12/14/26    2:00 PM - 4:00 PM, 5:00 PM - 9:00 PM, and 10:00 PM - 2:00 AM
+
+=============================================================================================================================
+
+A lot of progress made today turning pseudocode into working code. Items 1 and 2 were completed from 12/12's to do list. 
+Sequencer will be a bit of a challenge due to no pseudocode but should still have enough time to implement 3 and 4 if all
+goes well with the remaining hardwire wiring. 
+
+

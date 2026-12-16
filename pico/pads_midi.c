@@ -23,14 +23,14 @@ typedef struct{
 static void setup_pad(Pad *pad, int i){
 	pad->button_pin  = (uint)i;
 	pad->led_pin	 = (uint)(i+8);
-	pad->note	 = (uint8_t)(FIRST_NOTE + i)
+	pad->note	 = (uint8_t)(FIRST_NOTE + i);
 	pad->held	 = false;
 	pad->last_raw	 = false;
 	pad->last_change = 0;
 	pad->led_from_pi = false;
 
 	gpio_init(pad->button_pin);
-	gpio_set_dir(pad->button_pinm GPIO_IN);
+	gpio_set_dir(pad->button_pin, GPIO_IN);
 	gpio_pull_up(pad->button_pin);
 
 	gpio_init(pad->led_pin);
@@ -74,7 +74,7 @@ static void read_incoming_midi(Pad pads[], int count){
 		if (i < 0 || i >= count){ continue; }
 
 		if (status == MIDI_NOTE_ON && velocity > 0){
-			[ads[i].led_from_pi = true;
+			pads[i].led_from_pi = true;
 		}
 		else if (status == MIDI_NOTE_OFF || status == MIDI_NOTE_ON){
 			pads[i].led_from_pi = false;

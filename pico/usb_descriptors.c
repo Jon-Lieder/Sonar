@@ -8,25 +8,25 @@
 #define EPNUM_MIDI_IN 0x81 	// PICO > Pi (pad presses)
 
 enum { ITF_NUM_MIDI = 0, ITF_NUM_MIDI_STREAMING, ITF_NUM_TOTAL };
-#define CONFIG_TOTAL_LEN (TUDCONFIG_DEC_LEN + TUD_MIDI_DESC_LEN)
+#define CONFIG_TOTAL_LEN (TUD_CONFIG_DESC_LEN + TUD_MIDI_DESC_LEN)
 
 enum { STR_LANGID = 0, STR_MANUFACTURER, STR_PRODUCT, STR_SERIAL, STR_COUNT };
 
 /* Devide descriptor: basic identity */
 uint8_t const *tud_descriptor_device_cb(void){
 	static tusb_desc_device_t const desc_device = {
-		.bLength 		= sizeof(tusb_desc_device_t),
+		.bLength 		    = sizeof(tusb_desc_device_t),
 		.bDescriptorType	= TUSB_DESC_DEVICE,
-		.bcdUSB			= USB_BCD,
+		.bcdUSB			    = USB_BCD,
 		.bDeviceClass		= 0x00,		// Device is defined per interface
 		.bDeviceSubClass	= 0x00,
 		.bDeviceProtocol 	= 0x00,
 		.bMaxPacketSize0 	= CFG_TUD_ENDPOINT0_SIZE,
-		.idVendor 		= USB_VID,
-		.idProduct		= USD_PID,
-		.bcdDevice		= 0x100,
-		.iManufacture		= STR_MANUFACTURER,
-		.iProduct		= STR_PRODUCT,
+		.idVendor 		    = USB_VID,
+		.idProduct		    = USB_PID,
+		.bcdDevice		    = 0x100,
+		.iManufacturer	    = STR_MANUFACTURER,
+		.iProduct		    = STR_PRODUCT,
 		.iSerialNumber		= STR_SERIAL,
 		.bNumConfigurations	= 0x01
 	};
